@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17151b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cycle Diary">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Cycle Diary</title>
+<style>
+:root{--bg:#111015;--panel:#1d1a22;--panel2:#26222c;--text:#f3eff5;--muted:#aaa1b0;--line:#393340;--accent:#c7a8d8;--accent2:#8f759f;--danger:#e5a1ad;--good:#a8cbb8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;padding:env(safe-area-inset-top) 0 calc(82px + env(safe-area-inset-bottom))}
+header{padding:24px 20px 14px;background:linear-gradient(145deg,#28212e,#17151b)}header small{color:var(--muted);letter-spacing:.12em}h1{font-size:25px;font-weight:600;margin:7px 0 3px;letter-spacing:.02em}.sub{color:var(--muted);font-size:12px}
+main{max-width:680px;margin:auto;padding:16px}.view{display:none}.view.active{display:block}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:13px}.card h2{font-size:16px;margin:0 0 13px}.row{display:flex;gap:10px;align-items:center}.between{justify-content:space-between}.muted{color:var(--muted)}.big{font-size:29px;font-weight:650}.pill{font-size:11px;padding:5px 9px;border-radius:30px;background:#382d40;color:#e5d4ed}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:var(--panel2);padding:12px;border-radius:12px}.metric b{display:block;font-size:20px;margin-top:5px}.metric span{color:var(--muted);font-size:11px}
+button,.btn{border:0;border-radius:12px;background:var(--accent);color:#211927;font-weight:650;padding:12px 15px;font-size:14px;cursor:pointer}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.danger{background:#4a2b35;color:#ffdce2}.full{width:100%}
+nav{position:fixed;bottom:0;left:0;right:0;background:#19161e;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}nav button{background:transparent;color:var(--muted);padding:7px 4px;font-size:11px;flex:1}nav button.active{color:var(--accent);background:#2b2431}nav .ico{display:block;font-size:18px;margin-bottom:3px}
+label{display:block;color:#d8cfdd;font-size:13px;margin:13px 0 6px}input,select,textarea{width:100%;border-radius:10px;border:1px solid var(--line);background:#151219;color:var(--text);padding:12px;font:inherit}input[type=range]{padding:0;accent-color:var(--accent)}textarea{min-height:75px;resize:vertical}.choices{display:flex;flex-wrap:wrap;gap:7px}.choice{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:9px 11px;border-radius:10px;font-size:13px}.choice.selected{border-color:var(--accent);background:#382d40;color:#f4e9fa}.section-title{font-size:12px;color:var(--muted);margin:19px 0 5px;letter-spacing:.06em}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.day{padding:8px 0;border-radius:9px;font-size:12px;color:#ddd}.day.head{color:var(--muted)}.day.period{background:#684452;color:white}.day.logged{outline:1px solid var(--accent)}.day.today{box-shadow:inset 0 0 0 1px white}.barrow{display:grid;grid-template-columns:75px 1fr 28px;gap:8px;align-items:center;margin:10px 0;font-size:12px}.track{height:8px;background:#38323e;border-radius:20px;overflow:hidden}.fill{height:100%;background:var(--accent);border-radius:20px}.entry{border-bottom:1px solid var(--line);padding:11px 0}.entry:last-child{border:0}.hint{font-size:12px;color:var(--muted);line-height:1.5}.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header><small>PERSONAL HEALTH JOURNAL</small><h1>Cycle Diary</h1><div class="sub">体調の波を、記録して見える化する。</div></header>
+<main>
+<section id="home" class="view active">
+ <div class="card"><div class="row between"><span class="muted">今日の記録</span><span class="pill" id="todayDate"></span></div><div class="big" id="todayStatus">記録を始める</div><p class="hint" id="homeHint">体調を短く記録して、周期との関係を確認できます。</p><button class="full" onclick="show('record')">今日の記録を入力</button></div>
+ <div class="grid">
+  <div class="metric"><span>直近の生理開始日</span><b id="lastPeriod">未登録</b></div>
+  <div class="metric"><span>周期日数</span><b id="cycleDay">—</b></div>
+  <div class="metric"><span>今日の気分</span><b id="moodValue">—</b></div>
+  <div class="metric"><span>疲労感</span><b id="fatigueValue">—</b></div>
+ </div>
+ <div class="card" style="margin-top:13px"><h2>最近の記録</h2><div id="recentList" class="hint">まだ記録がありません。</div></div>
+</section>
+<section id="record" class="view">
+ <div class="card"><div class="row between"><h2>日々の記録</h2><span class="pill">クイック入力＋詳細</span></div>
+ <label>日付</label><input type="date" id="date">
+ <label>生理・出血</label><div class="choices" data-key="bleeding" data-values="なし,少量,普通,多量,不正出血"></div>
+ <label>気分・メンタル</label><div class="choices" data-key="mood" data-values="安定,落ち込み,不安,イライラ,無気力,高揚,自己嫌悪"></div>
+ <label>疲労・倦怠感（0＝なし、5＝強い）</label><input type="range" min="0" max="5" value="0" id="fatigue"><div class="hint" id="fatigueNum">0 / 5</div>
+ <label>睡眠時間</label><input type="number" min="0" max="24" step=".5" id="sleep" placeholder="例：6.5">
+ <label>睡眠の質</label><div class="choices" data-key="sleepQuality" data-values="良い,普通,悪い,寝つけない,途中で目が覚める"></div>
+ <label>食欲</label><div class="choices" data-key="appetite" data-values="普通,食欲なし,食べたい欲求が強い,過食気味,夜食"></div>
+ <label>痛み・身体症状</label><div class="choices" data-key="symptoms" data-values="なし,腹痛,腰痛,胸の張り,頭痛,むくみ,便秘,吐き気,肌荒れ,ほてり"></div>
+ <label>薬の服用</label><div class="choices" data-key="medication" data-values="なし,ドロエチ,鎮痛薬,エピデュオ,その他"></div>
+ <label>服薬メモ</label><input id="medNote" placeholder="服用時刻・飲み忘れなど">
+ <label>体重（kg）</label><input type="number" step=".1" id="weight" placeholder="任意">
+ <label>むくみ（0〜5）</label><input type="range" min="0" max="5" value="0" id="swelling"><div class="hint" id="swellingNum">0 / 5</div>
+ <label>活動・運動</label><div class="choices" data-key="activity" data-values="休養,散歩,筋トレ,ストレッチ,通常活動,活動量多め"></div>
+ <label>メモ</label><textarea id="note" placeholder="気づいたこと、仕事への影響など"></textarea>
+ <div class="row" style="margin-top:16px"><button class="full" onclick="saveRecord()">保存する</button><button class="secondary" onclick="clearForm()">クリア</button></div>
+ </div>
+</section>
+<section id="calendar" class="view">
+ <div class="card"><div class="row between"><button class="secondary" onclick="moveMonth(-1)">‹</button><h2 id="monthTitle"></h2><button class="secondary" onclick="moveMonth(1)">›</button></div><div class="calendar" id="calendarGrid"></div><p class="hint">ピンク：生理・出血あり　枠線：記録あり</p></div>
+ <div class="card"><h2>生理開始日の登録</h2><p class="hint">「普通」以上の出血を記録した日もカレンダーに表示されます。開始日を明示したい場合はここで登録してください。</p><label>生理開始日</label><input type="date" id="periodStart"><button class="full" style="margin-top:12px" onclick="addPeriod()">開始日を登録</button></div>
+</section>
+<section id="analysis" class="view">
+ <div class="card"><h2>記録の傾向</h2><p class="hint">記録が増えるほど、周期と体調の関係を確認しやすくなります。これは診断ではありません。</p><div id="analysisSummary"></div></div>
+ <div class="card"><h2>疲労感の推移（直近14日）</h2><div id="fatigueChart"></div></div>
+ <div class="card"><h2>気分・身体症状</h2><div id="patternSummary" class="hint">記録がありません。</div></div>
+</section>
+<section id="settings" class="view">
+ <div class="card"><h2>データ管理</h2><p class="hint">記録はこのiPhoneのブラウザ内に保存します。Safariの履歴・Webサイトデータを消去すると失われる場合があります。定期的にバックアップしてください。</p><button class="full" onclick="exportJSON()">バックアップを書き出す（JSON）</button><label>バックアップを復元</label><input type="file" id="importFile" accept=".json,application/json"><button class="full secondary" style="margin-top:8px" onclick="importJSON()">JSONを読み込む</button><button class="full secondary" style="margin-top:10px" onclick="exportCSV()">CSVを書き出す</button></div>
+ <div class="card"><h2>プライバシー</h2><p class="hint">この試作版はアカウント登録や外部サーバーへの記録送信を行いません。端末変更時の自動同期はありません。共有端末では使用しないでください。</p><button class="danger full" onclick="eraseAll()">すべての記録を削除</button></div>
+ <div class="hint">Cycle Diary Web v1.0</div>
+</section>
+</main>
+<nav>
+<button class="active" data-view="home" onclick="show('home')"><span class="ico">⌂</span>ホーム</button>
+<button data-view="record" onclick="show('record')"><span class="ico">＋</span>記録</button>
+<button data-view="calendar" onclick="show('calendar')"><span class="ico">▦</span>カレンダー</button>
+<button data-view="analysis" onclick="show('analysis')"><span class="ico">⌁</span>分析</button>
+<button data-view="settings" onclick="show('settings')"><span class="ico">⚙</span>設定</button>
+</nav>
+<script src="app.js"></script>
+</body></html>
