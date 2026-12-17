@@ -36,14 +36,27 @@ label{display:block;color:#d8cfdd;font-size:13px;margin:13px 0 6px}input,select,
 <section id="record" class="view">
  <div class="card"><div class="row between"><h2>日々の記録</h2><span class="pill">クイック入力＋詳細</span></div>
  <label>日付</label><input type="date" id="date">
+ <label>調子</label><div class="choices" data-key="condition" data-values="ばっちり,まあまあ,フツー,いまいち" data-single="true"></div>
  <label>生理・出血</label><div class="choices" data-key="bleeding" data-values="なし,少量,普通,多量,不正出血"></div>
- <label>気分・メンタル</label><div class="choices" data-key="mood" data-values="安定,落ち込み,不安,イライラ,無気力,高揚,自己嫌悪"></div>
+ <label>気分・メンタル</label><div class="choices" data-key="mood" data-values="安定,ハッピー,ワクワク,元気,すっきり,おだやか,イライラ,情緒不安定,ゆううつ,不安,集中力低下,落ち込み,無気力,高揚,自己嫌悪,希死念慮"></div>
  <label>疲労・倦怠感（0＝なし、5＝強い）</label><input type="range" min="0" max="5" value="0" id="fatigue"><div class="hint" id="fatigueNum">0 / 5</div>
  <label>睡眠時間</label><input type="number" min="0" max="24" step=".5" id="sleep" placeholder="例：6.5">
- <label>睡眠の質</label><div class="choices" data-key="sleepQuality" data-values="良い,普通,悪い,寝つけない,途中で目が覚める"></div>
+ <label>睡眠の質</label><div class="choices" data-key="sleepQuality" data-values="よく眠れた,普通に眠れた,よく眠れなかった,眠れなかった,寝つけなかった,途中で目が覚めた,寝すぎた,ぐっすり眠れた,寝ても疲れが取れなかった"></div>
  <label>食欲</label><div class="choices" data-key="appetite" data-values="普通,食欲なし,食べたい欲求が強い,過食気味,夜食"></div>
- <label>痛み・身体症状</label><div class="choices" data-key="symptoms" data-values="なし,だるさ・倦怠感,腹痛,腰痛,胸の張り,頭痛,むくみ,便秘,吐き気,肌荒れ,ほてり"></div>
- <label>薬の服用</label><div class="choices" data-key="medication" data-values="なし,ドロエチ,鎮痛薬,エピデュオ,その他"></div>
+<label>身体症状・全身</label><div class="choices" data-key="symptoms" data-values="なし,疲れ,だるさ・倦怠感,むくみ,かゆみ,カサカサ,関節痛"></div>
+ <label>上半身</label><div class="choices" data-key="upper" data-values="頭痛,頭ぼんやり,めまい,眠気,目のかすみ,肌荒れ,ほてり,発汗,吐き気,肩こり,胸の張り,食欲が増す,舌のむくみ,歯茎の違和感"></div>
+ <label>下半身</label><div class="choices" data-key="lower" data-values="お腹の張り,腹痛,腰痛,排卵痛,冷え"></div>
+ <label>お通じ</label><div class="choices" data-key="bowel" data-values="便秘,下痢,軟便,快便"></div>
+ <label>尿もれ</label><div class="choices" data-key="urine" data-values="あり" data-single="true"></div>
+ <label>不正出血</label><div class="choices" data-key="spotting" data-values="あり" data-single="true"></div>
+ <label>SEX</label><div class="choices" data-key="sex" data-values="あり" data-single="true"></div>
+ <label>デリケートゾーン</label><div class="choices" data-key="intimate" data-values="腟乾燥,ムレ,かゆみ,におい"></div>
+ <label>おりもの・量</label><div class="choices" data-key="discharge" data-values="なし,少ない,ふつう,多い" data-single="true"></div>
+ <label>おりもの・状態</label><div class="choices" data-key="dischargeTexture" data-values="ねばねば,クリーム状,とろみ,水っぽい,ぽろぽろ"></div>
+ <label>おりもの・色</label><div class="choices" data-key="dischargeColor" data-values="透明,白,黄色,ピンク,茶色"></div>
+ <label>基礎体温（℃）</label><input type="number" id="temperature" min="30" max="45" step=".01" placeholder="任意">
+  <label>薬の服用</label><div class="choices" data-key="medication" data-values="なし,ドロエチ,鎮痛薬,エピデュオ,その他"></div>
+ <label>ドロエチの服用状況</label><div class="choices" data-key="pillStatus" data-values="服用済み,飲み忘れ" data-single="true"></div>
  <label>服薬メモ</label><input id="medNote" placeholder="服用時刻・飲み忘れなど">
  <label>体重（kg）</label><input type="number" step=".1" id="weight" placeholder="任意">
  <label>むくみ（0〜5）</label><input type="range" min="0" max="5" value="0" id="swelling"><div class="hint" id="swellingNum">0 / 5</div>
@@ -62,9 +75,9 @@ label{display:block;color:#d8cfdd;font-size:13px;margin:13px 0 6px}input,select,
  <div class="card"><h2>気分・身体症状</h2><div id="patternSummary" class="hint">記録がありません。</div></div>
 </section>
 <section id="settings" class="view">
- <div class="card"><h2>データ管理</h2><p class="hint">記録はこのiPhoneのブラウザ内に保存します。Safariの履歴・Webサイトデータを消去すると失われる場合があります。定期的にバックアップしてください。</p><button class="full" onclick="exportJSON()">バックアップを書き出す（JSON）</button><label>バックアップを復元</label><input type="file" id="importFile" accept=".json,application/json"><button class="full secondary" style="margin-top:8px" onclick="importJSON()">JSONを読み込む</button><button class="full secondary" style="margin-top:10px" onclick="exportCSV()">CSVを書き出す</button></div>
+ <div class="card"><h2>服薬リマインダー</h2><p>毎日20:00（日本時間）</p><p class="hint">アプリを閉じた状態の通知は未対応です。下のカレンダーファイルをiPhoneのカレンダーに追加し、毎日の通知を設定してください。</p><a class="btn full" style="display:block;text-align:center;text-decoration:none" href="pill-reminder.ics" download>毎日20時の通知用カレンダー</a></div><div class="card"><h2>データ管理</h2><p class="hint">記録はこのiPhoneのブラウザ内に保存します。Safariの履歴・Webサイトデータを消去すると失われる場合があります。定期的にバックアップしてください。</p><button class="full" onclick="exportJSON()">バックアップを書き出す（JSON）</button><label>バックアップを復元</label><input type="file" id="importFile" accept=".json,application/json"><button class="full secondary" style="margin-top:8px" onclick="importJSON()">JSONを読み込む</button><button class="full secondary" style="margin-top:10px" onclick="exportCSV()">CSVを書き出す</button></div>
  <div class="card"><h2>プライバシー</h2><p class="hint">この試作版はアカウント登録や外部サーバーへの記録送信を行いません。端末変更時の自動同期はありません。共有端末では使用しないでください。</p><button class="danger full" onclick="eraseAll()">すべての記録を削除</button></div>
- <div class="hint">Cycle Diary Web v1.0</div>
+ <div class="hint">Cycle Diary Web v2.2</div>
 </section>
 </main>
 <nav>
@@ -74,5 +87,5 @@ label{display:block;color:#d8cfdd;font-size:13px;margin:13px 0 6px}input,select,
 <button data-view="analysis" onclick="show('analysis')"><span class="ico">⌁</span>分析</button>
 <button data-view="settings" onclick="show('settings')"><span class="ico">⚙</span>設定</button>
 </nav>
-<script src="app.js"></script>
+<script src="app.js?v=2.2"></script>
 </body></html>
