@@ -18,7 +18,7 @@ main{max-width:680px;margin:auto;padding:16px}.view{display:none}.view.active{di
 button,.btn{border:0;border-radius:12px;background:var(--accent);color:#211927;font-weight:650;padding:12px 15px;font-size:14px;cursor:pointer}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.danger{background:#4a2b35;color:#ffdce2}.full{width:100%}
 nav{position:fixed;bottom:0;left:0;right:0;background:#19161e;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}nav button{background:transparent;color:var(--muted);padding:7px 4px;font-size:11px;flex:1}nav button.active{color:var(--accent);background:#2b2431}nav .ico{display:block;font-size:18px;margin-bottom:3px}
 label{display:block;color:#d8cfdd;font-size:13px;margin:13px 0 6px}input,select,textarea{width:100%;border-radius:10px;border:1px solid var(--line);background:#151219;color:var(--text);padding:12px;font:inherit}input[type=range]{padding:0;accent-color:var(--accent)}textarea{min-height:75px;resize:vertical}.choices{display:flex;flex-wrap:wrap;gap:7px}.choice{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:9px 11px;border-radius:10px;font-size:13px}.choice.selected{border-color:var(--accent);background:#382d40;color:#f4e9fa}.section-title{font-size:12px;color:var(--muted);margin:19px 0 5px;letter-spacing:.06em}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.day{padding:8px 0;border-radius:9px;font-size:12px;color:#ddd}.day.head{color:var(--muted)}.day.period{background:#684452;color:white}.day.logged{outline:1px solid var(--accent)}.day.today{box-shadow:inset 0 0 0 1px white}.barrow{display:grid;grid-template-columns:75px 1fr 28px;gap:8px;align-items:center;margin:10px 0;font-size:12px}.track{height:8px;background:#38323e;border-radius:20px;overflow:hidden}.fill{height:100%;background:var(--accent);border-radius:20px}.entry{border-bottom:1px solid var(--line);padding:11px 0}.entry:last-child{border:0}.hint{font-size:12px;color:var(--muted);line-height:1.5}.hidden{display:none!important}
-</style>
+:root{--bg:#101010;--panel:#1b1b1b;--panel2:#292929;--text:#f5f5f5;--muted:#b1b1b1;--line:#3b3b3b;--accent:#ededed;--accent2:#999;--danger:#e5a1ad;--good:#b9cbbf}header{background:#171717;padding:16px 20px 12px}header small{display:none}header h1{font-size:23px}nav{background:#171717}nav button.active{background:#333;color:#fff}button,.btn{color:#151515;min-height:44px}.secondary{color:var(--text)}.choice{min-height:44px;color:#eee}.choice.selected{background:#eee;color:#111;border-color:#fff}.pill{background:#333;color:#eee}input,select,textarea{background:#141414}label{color:#ddd}.record-group{border:1px solid var(--line);border-radius:13px;margin:10px 0;background:#202020}.record-group summary{padding:15px;cursor:pointer;font-weight:600;min-height:48px}.group-body{padding:0 13px 14px}.save-dock{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));background:#1b1b1b;padding:10px 0;z-index:4;border-top:1px solid #444}.save-dock .row{margin-top:6px!important}.day.period{background:#684452}.track{background:#383838}.card{border-radius:14px}.metric b{overflow-wrap:anywhere}.big{font-size:26px}</style>
 </head>
 <body>
 <header><small>PERSONAL HEALTH JOURNAL</small><h1>Cycle Diary</h1><div class="sub">体調の波を、記録して見える化する。</div></header>
@@ -36,33 +36,33 @@ label{display:block;color:#d8cfdd;font-size:13px;margin:13px 0 6px}input,select,
 <section id="record" class="view">
  <div class="card"><div class="row between"><h2>日々の記録</h2><span class="pill">クイック入力＋詳細</span></div>
  <label>日付</label><input type="date" id="date">
- <label>調子</label><div class="choices" data-key="condition" data-values="ばっちり,まあまあ,フツー,いまいち" data-single="true"></div>
- <label>生理・出血</label><div class="choices" data-key="bleeding" data-values="なし,少量,普通,多量,不正出血"></div>
- <label>気分・メンタル</label><div class="choices" data-key="mood" data-values="安定,ハッピー,ワクワク,元気,すっきり,おだやか,イライラ,情緒不安定,ゆううつ,不安,集中力低下,落ち込み,無気力,高揚,自己嫌悪,希死念慮"></div>
- <label>疲労・倦怠感（0＝なし、5＝強い）</label><input type="range" min="0" max="5" value="0" id="fatigue"><div class="hint" id="fatigueNum">0 / 5</div>
+ <details class="record-group" open><summary>今日の調子</summary><div class="group-body"><label>調子</label><div class="choices" data-key="condition" data-values="ばっちり,まあまあ,フツー,いまいち" data-single="true"></div>
+ </div></details><details class="record-group" ><summary>生理・出血</summary><div class="group-body"><label>生理・出血</label><div class="choices" data-key="bleeding" data-values="なし,少量,普通,多量,不正出血"></div>
+ </div></details><details class="record-group" ><summary>気分・メンタル</summary><div class="group-body"><label>気分・メンタル</label><div class="choices" data-key="mood" data-values="安定,ハッピー,ワクワク,元気,すっきり,おだやか,イライラ,情緒不安定,ゆううつ,不安,集中力低下,落ち込み,無気力,高揚,自己嫌悪,希死念慮"></div>
+ </div></details><details class="record-group" ><summary>疲労・睡眠</summary><div class="group-body"><label>疲労・倦怠感（0＝なし、5＝強い）</label><input type="range" min="0" max="5" value="0" id="fatigue"><div class="hint" id="fatigueNum">0 / 5</div>
  <label>睡眠時間</label><input type="number" min="0" max="24" step=".5" id="sleep" placeholder="例：6.5">
  <label>睡眠の質</label><div class="choices" data-key="sleepQuality" data-values="よく眠れた,普通に眠れた,よく眠れなかった,眠れなかった,寝つけなかった,途中で目が覚めた,寝すぎた,ぐっすり眠れた,寝ても疲れが取れなかった"></div>
- <label>食欲</label><div class="choices" data-key="appetite" data-values="普通,食欲なし,食べたい欲求が強い,過食気味,夜食"></div>
-<label>身体症状・全身</label><div class="choices" data-key="symptoms" data-values="なし,疲れ,だるさ・倦怠感,むくみ,かゆみ,カサカサ,関節痛"></div>
+ </div></details><details class="record-group" ><summary>食欲</summary><div class="group-body"><label>食欲</label><div class="choices" data-key="appetite" data-values="普通,食欲なし,食べたい欲求が強い,過食気味,夜食"></div>
+</div></details><details class="record-group" ><summary>身体症状</summary><div class="group-body"><label>身体症状・全身</label><div class="choices" data-key="symptoms" data-values="なし,疲れ,だるさ・倦怠感,むくみ,かゆみ,カサカサ,関節痛"></div>
  <label>上半身</label><div class="choices" data-key="upper" data-values="頭痛,頭ぼんやり,めまい,眠気,目のかすみ,肌荒れ,ほてり,発汗,吐き気,肩こり,胸の張り,食欲が増す,舌のむくみ,歯茎の違和感"></div>
  <label>下半身</label><div class="choices" data-key="lower" data-values="お腹の張り,腹痛,腰痛,排卵痛,冷え"></div>
  <label>お通じ</label><div class="choices" data-key="bowel" data-values="便秘,下痢,軟便,快便"></div>
- <label>尿もれ</label><div class="choices" data-key="urine" data-values="あり" data-single="true"></div>
+ </div></details><details class="record-group" ><summary>デリケートゾーン・おりもの</summary><div class="group-body"><label>尿もれ</label><div class="choices" data-key="urine" data-values="あり" data-single="true"></div>
  <label>不正出血</label><div class="choices" data-key="spotting" data-values="あり" data-single="true"></div>
  <label>SEX</label><div class="choices" data-key="sex" data-values="あり" data-single="true"></div>
  <label>デリケートゾーン</label><div class="choices" data-key="intimate" data-values="腟乾燥,ムレ,かゆみ,におい"></div>
  <label>おりもの・量</label><div class="choices" data-key="discharge" data-values="なし,少ない,ふつう,多い" data-single="true"></div>
  <label>おりもの・状態</label><div class="choices" data-key="dischargeTexture" data-values="ねばねば,クリーム状,とろみ,水っぽい,ぽろぽろ"></div>
  <label>おりもの・色</label><div class="choices" data-key="dischargeColor" data-values="透明,白,黄色,ピンク,茶色"></div>
- <label>基礎体温（℃）</label><input type="number" id="temperature" min="30" max="45" step=".01" placeholder="任意">
+ </div></details><details class="record-group" ><summary>体温・服薬</summary><div class="group-body"><label>基礎体温（℃）</label><input type="number" id="temperature" min="30" max="45" step=".01" placeholder="任意">
   <label>薬の服用</label><div class="choices" data-key="medication" data-values="なし,ドロエチ,鎮痛薬,エピデュオ,その他"></div>
  <label>ドロエチの服用状況</label><div class="choices" data-key="pillStatus" data-values="服用済み,飲み忘れ" data-single="true"></div>
  <label>服薬メモ</label><input id="medNote" placeholder="服用時刻・飲み忘れなど">
- <label>体重（kg）</label><input type="number" step=".1" id="weight" placeholder="任意">
+ </div></details><details class="record-group" ><summary>体重・活動・メモ</summary><div class="group-body"><label>体重（kg）</label><input type="number" step=".1" id="weight" placeholder="任意">
  <label>むくみ（0〜5）</label><input type="range" min="0" max="5" value="0" id="swelling"><div class="hint" id="swellingNum">0 / 5</div>
  <label>活動・運動</label><div class="choices" data-key="activity" data-values="休養,散歩,筋トレ,ストレッチ,通常活動,活動量多め"></div>
  <label>メモ</label><textarea id="note" placeholder="気づいたこと、仕事への影響など"></textarea>
- <div id="saveStatus" class="hint" role="status">未記録</div><div class="row" style="margin-top:16px"><button class="full" onclick="saveRecord()">保存する</button><button class="secondary" onclick="clearForm()">クリア</button></div>
+ </div></details><div class="save-dock"><div id="saveStatus" class="hint" role="status">未記録</div><div class="row" style="margin-top:16px"><button class="full" onclick="saveRecord()">保存する</button><button class="secondary" onclick="clearForm()">クリア</button></div></div>
  </div>
 </section>
 <section id="calendar" class="view">
@@ -77,7 +77,7 @@ label{display:block;color:#d8cfdd;font-size:13px;margin:13px 0 6px}input,select,
 <section id="settings" class="view">
  <div class="card"><h2>服薬リマインダー</h2><p>毎日20:00（日本時間）</p><p class="hint">アプリを閉じた状態の通知は未対応です。下のカレンダーファイルをiPhoneのカレンダーに追加し、毎日の通知を設定してください。</p><a class="btn full" style="display:block;text-align:center;text-decoration:none" href="pill-reminder.ics" download>毎日20時の通知用カレンダー</a></div><div class="card"><h2>データ管理</h2><p class="hint">記録はこのiPhoneのブラウザ内に保存します。Safariの履歴・Webサイトデータを消去すると失われる場合があります。定期的にバックアップしてください。</p><button class="full" onclick="exportJSON()">バックアップを書き出す（JSON）</button><label>バックアップを復元</label><input type="file" id="importFile" accept=".json,application/json"><button class="full secondary" style="margin-top:8px" onclick="importJSON()">JSONを読み込む</button><button class="full secondary" style="margin-top:10px" onclick="exportCSV()">CSVを書き出す</button></div>
  <div class="card"><h2>プライバシー</h2><p class="hint">この試作版はアカウント登録や外部サーバーへの記録送信を行いません。端末変更時の自動同期はありません。共有端末では使用しないでください。</p><button class="danger full" onclick="eraseAll()">すべての記録を削除</button></div>
- <div class="hint">Cycle Diary Web v2.3</div>
+ <div class="hint">Cycle Diary Web v3.0</div>
 </section>
 </main>
 <nav>
@@ -87,5 +87,5 @@ label{display:block;color:#d8cfdd;font-size:13px;margin:13px 0 6px}input,select,
 <button data-view="analysis" onclick="show('analysis')"><span class="ico">⌁</span>分析</button>
 <button data-view="settings" onclick="show('settings')"><span class="ico">⚙</span>設定</button>
 </nav>
-<script src="app.js?v=2.3"></script>
+<script src="app.js?v=3.0"></script><script>function refreshGroupSummaries(){document.querySelectorAll('.record-group').forEach(g=>{const s=g.querySelector('summary');if(!s.dataset.title)s.dataset.title=s.textContent;const selected=Array.from(g.querySelectorAll('.choice.selected')).map(b=>b.textContent);s.textContent=s.dataset.title+(selected.length?' — '+selected.join('、'):'');});}document.addEventListener('click',()=>requestAnimationFrame(refreshGroupSummaries));document.addEventListener('change',()=>requestAnimationFrame(refreshGroupSummaries));refreshGroupSummaries();</script>
 </body></html>
