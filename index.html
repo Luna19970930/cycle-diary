@@ -62,7 +62,7 @@ label{display:block;color:#d8cfdd;font-size:13px;margin:13px 0 6px}input,select,
  <label>むくみ（0〜5）</label><input type="range" min="0" max="5" value="0" id="swelling"><div class="hint" id="swellingNum">0 / 5</div>
  <label>活動・運動</label><div class="choices" data-key="activity" data-values="休養,散歩,筋トレ,ストレッチ,通常活動,活動量多め"></div>
  <label>メモ</label><textarea id="note" placeholder="気づいたこと、仕事への影響など"></textarea>
- <div class="row" style="margin-top:16px"><button class="full" onclick="saveRecord()">保存する</button><button class="secondary" onclick="clearForm()">クリア</button></div>
+ <div id="saveStatus" class="hint" role="status">未記録</div><div class="row" style="margin-top:16px"><button class="full" onclick="saveRecord()">保存する</button><button class="secondary" onclick="clearForm()">クリア</button></div>
  </div>
 </section>
 <section id="calendar" class="view">
@@ -77,7 +77,7 @@ label{display:block;color:#d8cfdd;font-size:13px;margin:13px 0 6px}input,select,
 <section id="settings" class="view">
  <div class="card"><h2>服薬リマインダー</h2><p>毎日20:00（日本時間）</p><p class="hint">アプリを閉じた状態の通知は未対応です。下のカレンダーファイルをiPhoneのカレンダーに追加し、毎日の通知を設定してください。</p><a class="btn full" style="display:block;text-align:center;text-decoration:none" href="pill-reminder.ics" download>毎日20時の通知用カレンダー</a></div><div class="card"><h2>データ管理</h2><p class="hint">記録はこのiPhoneのブラウザ内に保存します。Safariの履歴・Webサイトデータを消去すると失われる場合があります。定期的にバックアップしてください。</p><button class="full" onclick="exportJSON()">バックアップを書き出す（JSON）</button><label>バックアップを復元</label><input type="file" id="importFile" accept=".json,application/json"><button class="full secondary" style="margin-top:8px" onclick="importJSON()">JSONを読み込む</button><button class="full secondary" style="margin-top:10px" onclick="exportCSV()">CSVを書き出す</button></div>
  <div class="card"><h2>プライバシー</h2><p class="hint">この試作版はアカウント登録や外部サーバーへの記録送信を行いません。端末変更時の自動同期はありません。共有端末では使用しないでください。</p><button class="danger full" onclick="eraseAll()">すべての記録を削除</button></div>
- <div class="hint">Cycle Diary Web v2.2</div>
+ <div class="hint">Cycle Diary Web v2.3</div>
 </section>
 </main>
 <nav>
@@ -87,5 +87,5 @@ label{display:block;color:#d8cfdd;font-size:13px;margin:13px 0 6px}input,select,
 <button data-view="analysis" onclick="show('analysis')"><span class="ico">⌁</span>分析</button>
 <button data-view="settings" onclick="show('settings')"><span class="ico">⚙</span>設定</button>
 </nav>
-<script src="app.js?v=2.2"></script>
+<script src="app.js?v=2.3"></script>
 </body></html>
