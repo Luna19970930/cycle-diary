@@ -37,7 +37,7 @@ label{display:block;color:#d8cfdd;font-size:13px;margin:13px 0 6px}input,select,
  <div class="card"><div class="row between"><h2>日々の記録</h2><span class="pill">クイック入力＋詳細</span></div>
  <label>日付</label><input type="date" id="date">
  <details class="record-group" open><summary>今日の調子</summary><div class="group-body"><label>調子</label><div class="choices" data-key="condition" data-values="ばっちり,まあまあ,フツー,いまいち" data-single="true"></div>
- </div></details><details class="record-group" ><summary>生理・出血</summary><div class="group-body"><label>生理・出血</label><div class="choices" data-key="bleeding" data-values="なし,少量,普通,多量,不正出血"></div>
+ </div></details><details class="record-group" ><summary>生理・出血</summary><div class="group-body"><label>生理・出血</label><div class="choices" data-key="bleeding" data-values="なし,少量,普通,多量,不正出血"></div><label>生理痛の部位</label><div class="choices" data-key="periodPainLocation" data-values="なし,腹痛,腰痛,その他"></div><label>生理痛の強さ（0＝なし、5＝非常に強い）</label><input type="range" min="0" max="5" value="0" id="periodPain"><div class="hint" id="periodPainNum">0 / 5</div>
  </div></details><details class="record-group" ><summary>気分・メンタル</summary><div class="group-body"><label>気分・メンタル</label><div class="choices" data-key="mood" data-values="安定,ハッピー,ワクワク,元気,すっきり,おだやか,イライラ,情緒不安定,ゆううつ,不安,集中力低下,落ち込み,無気力,高揚,自己嫌悪,希死念慮"></div>
  </div></details><details class="record-group" ><summary>疲労・睡眠</summary><div class="group-body"><label>疲労・倦怠感（0＝なし、5＝強い）</label><input type="range" min="0" max="5" value="0" id="fatigue"><div class="hint" id="fatigueNum">0 / 5</div>
  <label>睡眠時間</label><input type="number" min="0" max="24" step=".5" id="sleep" placeholder="例：6.5">
@@ -77,7 +77,7 @@ label{display:block;color:#d8cfdd;font-size:13px;margin:13px 0 6px}input,select,
 <section id="settings" class="view"><div class="card"><h2>アプリの更新</h2><button class="full" onclick="refreshApp()">最新版を読み込む</button><p class="hint">保存済みの体調記録は削除しません。</p></div>
  <div class="card"><h2>服薬リマインダー</h2><p>毎日20:00（日本時間）</p><p class="hint">アプリを閉じた状態の通知は未対応です。下のカレンダーファイルをiPhoneのカレンダーに追加し、毎日の通知を設定してください。</p><a class="btn full" style="display:block;text-align:center;text-decoration:none" href="pill-reminder.ics" download>毎日20時の通知用カレンダー</a></div><div class="card"><h2>データ管理</h2><p class="hint">記録はこのiPhoneのブラウザ内に保存します。Safariの履歴・Webサイトデータを消去すると失われる場合があります。定期的にバックアップしてください。</p><button class="full" onclick="exportJSON()">バックアップを書き出す（JSON）</button><label>バックアップを復元</label><input type="file" id="importFile" accept=".json,application/json"><button class="full secondary" style="margin-top:8px" onclick="importJSON()">JSONを読み込む</button><button class="full secondary" style="margin-top:10px" onclick="exportCSV()">CSVを書き出す</button></div>
  <div class="card"><h2>プライバシー</h2><p class="hint">この試作版はアカウント登録や外部サーバーへの記録送信を行いません。端末変更時の自動同期はありません。共有端末では使用しないでください。</p><button class="danger full" onclick="eraseAll()">すべての記録を削除</button></div>
- <div class="hint">Cycle Diary Web v3.2</div>
+ <div class="hint">Cycle Diary Web v3.3</div>
 </section>
 </main>
 <nav>
@@ -87,5 +87,5 @@ label{display:block;color:#d8cfdd;font-size:13px;margin:13px 0 6px}input,select,
 <button data-view="analysis" onclick="show('analysis')"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M6 15l5-5 4 3 5-7"/></svg></span>分析</button>
 <button data-view="settings" onclick="show('settings')"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/></svg></span>設定</button>
 </nav>
-<script src="app.js?v=3.2"></script><script>function refreshGroupSummaries(){document.querySelectorAll('.record-group').forEach(g=>{const s=g.querySelector('summary');if(!s.dataset.title)s.dataset.title=s.textContent;const selected=Array.from(g.querySelectorAll('.choice.selected')).map(b=>b.textContent);s.textContent=s.dataset.title+(selected.length?' — '+selected.join('、'):'');});}document.addEventListener('click',()=>requestAnimationFrame(refreshGroupSummaries));document.addEventListener('change',()=>requestAnimationFrame(refreshGroupSummaries));refreshGroupSummaries();</script>
+<script src="app.js?v=3.3"></script><script>function refreshGroupSummaries(){document.querySelectorAll('.record-group').forEach(g=>{const s=g.querySelector('summary');if(!s.dataset.title)s.dataset.title=s.textContent;const selected=Array.from(g.querySelectorAll('.choice.selected')).map(b=>b.textContent);s.textContent=s.dataset.title+(selected.length?' — '+selected.join('、'):'');});}document.addEventListener('click',()=>requestAnimationFrame(refreshGroupSummaries));document.addEventListener('change',()=>requestAnimationFrame(refreshGroupSummaries));refreshGroupSummaries();</script>
 </body></html>
